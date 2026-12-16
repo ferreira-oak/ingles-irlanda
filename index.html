@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Inglês Prático para Irlanda — 8 Semanas</title>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <style>
+    :root { --primary: #0f766e; --bg: #f8fafc; --card: #ffffff; --text: #1e293b; }
+    body { font-family: system-ui, sans-serif; background: var(--bg); color: var(--text); margin: 0; padding: 16px; }
+    .container { max-width: 800px; margin: 0 auto; }
+    .card { background: var(--card); padding: 20px; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); margin-bottom: 16px; }
+    button { background: var(--primary); color: white; border: none; padding: 10px 16px; border-radius: 8px; cursor: pointer; font-weight: 600; }
+    button.secondary { background: #64748b; }
+    input { width: 100%; padding: 10px; margin: 8px 0 16px; border: 1px solid #cbd5e1; border-radius: 8px; box-sizing: border-box; }
+    .hidden { display: none; }
+    .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+    .checklist label { display: block; margin: 8px 0; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- TELA DE LOGIN -->
+    <div id="auth-section" class="card">
+      <h2>Inglês Prático para Irlanda</h2>
+      <p>Entre para sincronizar seu progresso em qualquer dispositivo.</p>
+      <input type="email" id="email" placeholder="Seu e-mail" />
+      <input type="password" id="password" placeholder="Sua senha (mínimo 6 caracteres)" />
+      <div style="display: flex; gap: 10px;">
+        <button onclick="signIn()">Entrar</button>
+        <button class="secondary" onclick="signUp()">Criar Conta</button>
+      </div>
+      <p id="auth-msg" style="color: #dc2626; margin-top: 10px;"></p>
+    </div>
+
+    <!-- PLATAFORMA DE ESTUDO -->
+    <div id="app-section" class="hidden">
+      <div class="header">
+        <div>
+          <h2 style="margin:0;">Guia de 8 Semanas</h2>
+          <small id="user-email"></small>
+        </div>
+        <button class="secondary" onclick="signOut()">Sair</button>
+      </div>
+
+      <!-- Seletor de Semanas -->
+      <div class="card">
+        <label for="week-select"><strong>Selecione a Semana:</strong></label>
+        <select id="week-select" onchange="renderWeek()" style="padding: 8px; border-radius: 6px; margin-left: 8px;">
+          <option value="1">Semana 1 — Quem sou eu e minha rotina</option>
+          <option value="2">Semana 2 — Perguntas e conversa social</option>
+          <option value="3">Semana 3 — Aeroporto e chegada</option>
+          <option value="4">Semana 4 — Comida, compras e dinheiro</option>
+          <option value="5">Semana 5 — Passado simples</option>
+          <option value="6">Semana 6 — Moradia e transporte</option>
+          <option value="7">Semana 7 — Saúde e imprevistos</option>
+          <option value="8">Semana 8 — Planos e Speaking Test</option>
+        </select>
+      </div>
+
+      <div id="content-area"></div>
+    </div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
